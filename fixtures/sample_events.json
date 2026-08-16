@@ -1,0 +1,70 @@
+[
+  {
+    "property_id": "PROP-94103-01",
+    "source": "Zillow",
+    "timestamp": "2026-08-16T08:00:00Z",
+    "valuation": 920000.0,
+    "features": {
+      "sqft": 1950,
+      "bedrooms": 3,
+      "bathrooms": 2.0,
+      "lot_size": 4200,
+      "year_built": 1995,
+      "condition_score": 7,
+      "garage_spaces": 2,
+      "has_pool": 0,
+      "zip_code": "94103"
+    }
+  },
+  {
+    "property_id": "PROP-94103-01",
+    "source": "Realtor",
+    "timestamp": "2026-08-16T08:30:00Z",
+    "valuation": 935000.0,
+    "features": {
+      "sqft": 1950,
+      "bedrooms": 3,
+      "bathrooms": 2.0,
+      "lot_size": 4200,
+      "year_built": 1995,
+      "condition_score": 7,
+      "garage_spaces": 2,
+      "has_pool": 0,
+      "zip_code": "94103"
+    }
+  },
+  {
+    "property_id": "PROP-94103-01",
+    "source": "MLS",
+    "timestamp": "2026-08-16T09:00:00Z",
+    "valuation": 940000.0,
+    "features": {
+      "sqft": 1950,
+      "bedrooms": 3,
+      "bathrooms": 2.0,
+      "lot_size": 4200,
+      "year_built": 1995,
+      "condition_score": 8,
+      "garage_spaces": 2,
+      "has_pool": 0,
+      "zip_code": "94103"
+    }
+  },
+  {
+    "property_id": "PROP-94114-02",
+    "source": "MLS",
+    "timestamp": "2026-08-16T08:15:00Z",
+    "valuation": 1650000.0,
+    "features": {
+      "sqft": 2800,
+      "bedrooms": 4,
+      "bathrooms": 3.5,
+      "lot_size": 5500,
+      "year_built": 2010,
+      "condition_score": 9,
+      "garage_spaces": 2,
+      "has_pool": 1,
+      "zip_code": "94114"
+    }
+  }
+]

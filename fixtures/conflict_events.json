@@ -1,0 +1,74 @@
+[
+  {
+    "description": "Initial event from Realtor",
+    "property_id": "PROP-DEMO-99",
+    "source": "Realtor",
+    "timestamp": "2026-08-16T10:00:00Z",
+    "valuation": 780000.0,
+    "features": {
+      "sqft": 1600,
+      "bedrooms": 3,
+      "bathrooms": 2.0,
+      "lot_size": 3500,
+      "year_built": 1980,
+      "condition_score": 6,
+      "garage_spaces": 1,
+      "has_pool": 0,
+      "zip_code": "94110"
+    }
+  },
+  {
+    "description": "Duplicate of the initial event - should yield 409 Conflict / duplicate rejection",
+    "property_id": "PROP-DEMO-99",
+    "source": "Realtor",
+    "timestamp": "2026-08-16T10:00:00Z",
+    "valuation": 780000.0,
+    "features": {
+      "sqft": 1600,
+      "bedrooms": 3,
+      "bathrooms": 2.0,
+      "lot_size": 3500,
+      "year_built": 1980,
+      "condition_score": 6,
+      "garage_spaces": 1,
+      "has_pool": 0,
+      "zip_code": "94110"
+    }
+  },
+  {
+    "description": "Out-of-order event arriving with an earlier timestamp (09:30:00Z) from MLS",
+    "property_id": "PROP-DEMO-99",
+    "source": "MLS",
+    "timestamp": "2026-08-16T09:30:00Z",
+    "valuation": 795000.0,
+    "features": {
+      "sqft": 1600,
+      "bedrooms": 3,
+      "bathrooms": 2.0,
+      "lot_size": 3500,
+      "year_built": 1980,
+      "condition_score": 6,
+      "garage_spaces": 1,
+      "has_pool": 0,
+      "zip_code": "94110"
+    }
+  },
+  {
+    "description": "Fresher event arriving with latest timestamp (10:45:00Z) with updated high condition score",
+    "property_id": "PROP-DEMO-99",
+    "source": "CountyAppraiser",
+    "timestamp": "2026-08-16T10:45:00Z",
+    "valuation": 825000.0,
+    "features": {
+      "sqft": 1600,
+      "bedrooms": 3,
+      "bathrooms": 2.0,
+      "lot_size": 3500,
+      "year_built": 1980,
+      "condition_score": 8,
+      "garage_spaces": 1,
+      "has_pool": 0,
+      "zip_code": "94110"
+    }
+  }
+]

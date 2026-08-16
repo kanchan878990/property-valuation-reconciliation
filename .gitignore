@@ -1,0 +1,15 @@
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.pytest_cache/
+*.egg-info/
+dist/
+build/
+.env
+data/*.db
+data/*.csv
+models_store/*.joblib
+models_store/*.json
+venv/
+.vscode/

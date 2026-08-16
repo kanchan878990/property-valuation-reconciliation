@@ -1,0 +1,419 @@
+[
+  {
+    "id": 1,
+    "property_id": "PROP-EDGE-01",
+    "timestamp": "2026-08-16T06:08:16.021926",
+    "decision_timestamp": "2026-08-16T06:08:16.021926",
+    "source": "Realtor",
+    "valuation": 1231036.76,
+    "model_used": "RandomForestRegressor",
+    "confidence_score": 0.9494,
+    "reason": "new event (initial property valuation state created)",
+    "details": {
+      "incoming_source": "Realtor",
+      "incoming_raw_valuation": 850000.0,
+      "incoming_event_timestamp": "2026-08-16T08:00:00",
+      "model_evaluations": {
+        "LinearRegression": {
+          "model_name": "LinearRegression",
+          "version": "v1.2.0",
+          "predicted_valuation": 1218341.28,
+          "confidence_score": 0.9485,
+          "mae": 62207.8,
+          "r2_score": 0.9628
+        },
+        "RandomForestRegressor": {
+          "model_name": "RandomForestRegressor",
+          "version": "v2.0.0",
+          "predicted_valuation": 1231036.76,
+          "confidence_score": 0.9494,
+          "mae": 66284.9,
+          "r2_score": 0.9579
+        }
+      },
+      "chosen_model": "RandomForestRegressor",
+      "chosen_valuation": 1231036.76,
+      "chosen_confidence": 0.9494
+    }
+  },
+  {
+    "id": 2,
+    "property_id": "PROP-EDGE-02",
+    "timestamp": "2026-08-16T06:08:16.094201",
+    "decision_timestamp": "2026-08-16T06:08:16.094201",
+    "source": "MLS",
+    "valuation": 1708821.77,
+    "model_used": "RandomForestRegressor",
+    "confidence_score": 0.9494,
+    "reason": "new event (initial property valuation state created)",
+    "details": {
+      "incoming_source": "MLS",
+      "incoming_raw_valuation": 1200000.0,
+      "incoming_event_timestamp": "2026-08-16T12:00:00",
+      "model_evaluations": {
+        "LinearRegression": {
+          "model_name": "LinearRegression",
+          "version": "v1.2.0",
+          "predicted_valuation": 1768670.79,
+          "confidence_score": 0.9485,
+          "mae": 62207.8,
+          "r2_score": 0.9628
+        },
+        "RandomForestRegressor": {
+          "model_name": "RandomForestRegressor",
+          "version": "v2.0.0",
+          "predicted_valuation": 1708821.77,
+          "confidence_score": 0.9494,
+          "mae": 66284.9,
+          "r2_score": 0.9579
+        }
+      },
+      "chosen_model": "RandomForestRegressor",
+      "chosen_valuation": 1708821.77,
+      "chosen_confidence": 0.9494
+    }
+  },
+  {
+    "id": 3,
+    "property_id": "PROP-EDGE-02",
+    "timestamp": "2026-08-16T06:08:16.154379",
+    "decision_timestamp": "2026-08-16T06:08:16.154379",
+    "source": "MLS",
+    "valuation": 1708821.77,
+    "model_used": "RandomForestRegressor",
+    "confidence_score": 0.9494,
+    "reason": "retained prior state (prior state has fresher timestamp)",
+    "details": {
+      "incoming_source": "MLS",
+      "incoming_raw_valuation": 1150000.0,
+      "incoming_event_timestamp": "2026-08-16T10:00:00",
+      "model_evaluations": {
+        "LinearRegression": {
+          "model_name": "LinearRegression",
+          "version": "v1.2.0",
+          "predicted_valuation": 1719866.04,
+          "confidence_score": 0.9485,
+          "mae": 62207.8,
+          "r2_score": 0.9628
+        },
+        "RandomForestRegressor": {
+          "model_name": "RandomForestRegressor",
+          "version": "v2.0.0",
+          "predicted_valuation": 1700398.52,
+          "confidence_score": 0.9494,
+          "mae": 66284.9,
+          "r2_score": 0.9579
+        }
+      },
+      "chosen_model": "RandomForestRegressor",
+      "chosen_valuation": 1700398.52,
+      "chosen_confidence": 0.9494,
+      "prior_state": {
+        "property_id": "PROP-EDGE-02",
+        "valuation": 1708821.77,
+        "source": "MLS",
+        "model_used": "RandomForestRegressor",
+        "confidence_score": 0.9494,
+        "event_timestamp": "2026-08-16T12:00:00",
+        "reconciled_at": "2026-08-16T06:08:16.094201",
+        "features": {
+          "sqft": 2200,
+          "bedrooms": 3,
+          "bathrooms": 2.5,
+          "lot_size": 5000,
+          "year_built": 2005,
+          "condition_score": 8,
+          "garage_spaces": 2,
+          "has_pool": 0,
+          "zip_code": "94107"
+        },
+        "version": 1
+      }
+    }
+  },
+  {
+    "id": 4,
+    "property_id": "PROP-EDGE-03",
+    "timestamp": "2026-08-16T06:08:16.210647",
+    "decision_timestamp": "2026-08-16T06:08:16.210647",
+    "source": "Zillow",
+    "valuation": 1368034.74,
+    "model_used": "RandomForestRegressor",
+    "confidence_score": 0.9494,
+    "reason": "new event (initial property valuation state created)",
+    "details": {
+      "incoming_source": "Zillow",
+      "incoming_raw_valuation": 910000.0,
+      "incoming_event_timestamp": "2026-08-16T14:00:00",
+      "model_evaluations": {
+        "LinearRegression": {
+          "model_name": "LinearRegression",
+          "version": "v1.2.0",
+          "predicted_valuation": 1371430.92,
+          "confidence_score": 0.9485,
+          "mae": 62207.8,
+          "r2_score": 0.9628
+        },
+        "RandomForestRegressor": {
+          "model_name": "RandomForestRegressor",
+          "version": "v2.0.0",
+          "predicted_valuation": 1368034.74,
+          "confidence_score": 0.9494,
+          "mae": 66284.9,
+          "r2_score": 0.9579
+        }
+      },
+      "chosen_model": "RandomForestRegressor",
+      "chosen_valuation": 1368034.74,
+      "chosen_confidence": 0.9494
+    }
+  },
+  {
+    "id": 5,
+    "property_id": "PROP-EDGE-03",
+    "timestamp": "2026-08-16T06:08:16.270291",
+    "decision_timestamp": "2026-08-16T06:08:16.270291",
+    "source": "MLS",
+    "valuation": 1368034.74,
+    "model_used": "RandomForestRegressor",
+    "confidence_score": 0.9494,
+    "reason": "conflict resolution: preferred source with higher historical accuracy (MLS: 0.95 vs Zillow: 0.8)",
+    "details": {
+      "incoming_source": "MLS",
+      "incoming_raw_valuation": 960000.0,
+      "incoming_event_timestamp": "2026-08-16T14:00:00",
+      "model_evaluations": {
+        "LinearRegression": {
+          "model_name": "LinearRegression",
+          "version": "v1.2.0",
+          "predicted_valuation": 1371430.92,
+          "confidence_score": 0.9485,
+          "mae": 62207.8,
+          "r2_score": 0.9628
+        },
+        "RandomForestRegressor": {
+          "model_name": "RandomForestRegressor",
+          "version": "v2.0.0",
+          "predicted_valuation": 1368034.74,
+          "confidence_score": 0.9494,
+          "mae": 66284.9,
+          "r2_score": 0.9579
+        }
+      },
+      "chosen_model": "RandomForestRegressor",
+      "chosen_valuation": 1368034.74,
+      "chosen_confidence": 0.9494,
+      "prior_state": {
+        "property_id": "PROP-EDGE-03",
+        "valuation": 1368034.74,
+        "source": "Zillow",
+        "model_used": "RandomForestRegressor",
+        "confidence_score": 0.9494,
+        "event_timestamp": "2026-08-16T14:00:00",
+        "reconciled_at": "2026-08-16T06:08:16.210647",
+        "features": {
+          "sqft": 1750,
+          "bedrooms": 3,
+          "bathrooms": 2.0,
+          "lot_size": 3800,
+          "year_built": 1988,
+          "condition_score": 7,
+          "garage_spaces": 1,
+          "has_pool": 0,
+          "zip_code": "94110"
+        },
+        "version": 1
+      }
+    }
+  },
+  {
+    "id": 6,
+    "property_id": "PROP-EDGE-04",
+    "timestamp": "2026-08-16T06:08:16.365563",
+    "decision_timestamp": "2026-08-16T06:08:16.365563",
+    "source": "ThirdPartyAPI",
+    "valuation": 975032.83,
+    "model_used": "RandomForestRegressor",
+    "confidence_score": 0.9494,
+    "reason": "new event (initial property valuation state created)",
+    "details": {
+      "incoming_source": "ThirdPartyAPI",
+      "incoming_raw_valuation": 650000.0,
+      "incoming_event_timestamp": "2026-08-16T16:00:00",
+      "model_evaluations": {
+        "LinearRegression": {
+          "model_name": "LinearRegression",
+          "version": "v1.2.0",
+          "predicted_valuation": 890376.79,
+          "confidence_score": 0.9485,
+          "mae": 62207.8,
+          "r2_score": 0.9628
+        },
+        "RandomForestRegressor": {
+          "model_name": "RandomForestRegressor",
+          "version": "v2.0.0",
+          "predicted_valuation": 975032.83,
+          "confidence_score": 0.9494,
+          "mae": 66284.9,
+          "r2_score": 0.9579
+        }
+      },
+      "chosen_model": "RandomForestRegressor",
+      "chosen_valuation": 975032.83,
+      "chosen_confidence": 0.9494
+    }
+  },
+  {
+    "id": 7,
+    "property_id": "PROP-EDGE-04",
+    "timestamp": "2026-08-16T06:08:16.431354",
+    "decision_timestamp": "2026-08-16T06:08:16.431354",
+    "source": "CountyAppraiser",
+    "valuation": 1039245.24,
+    "model_used": "RandomForestRegressor",
+    "confidence_score": 0.9494,
+    "reason": "fresher timestamp (latest event data)",
+    "details": {
+      "incoming_source": "CountyAppraiser",
+      "incoming_raw_valuation": 720000.0,
+      "incoming_event_timestamp": "2026-08-16T17:30:00",
+      "model_evaluations": {
+        "LinearRegression": {
+          "model_name": "LinearRegression",
+          "version": "v1.2.0",
+          "predicted_valuation": 963583.93,
+          "confidence_score": 0.9485,
+          "mae": 62207.8,
+          "r2_score": 0.9628
+        },
+        "RandomForestRegressor": {
+          "model_name": "RandomForestRegressor",
+          "version": "v2.0.0",
+          "predicted_valuation": 1039245.24,
+          "confidence_score": 0.9494,
+          "mae": 66284.9,
+          "r2_score": 0.9579
+        }
+      },
+      "chosen_model": "RandomForestRegressor",
+      "chosen_valuation": 1039245.24,
+      "chosen_confidence": 0.9494,
+      "prior_state": {
+        "property_id": "PROP-EDGE-04",
+        "valuation": 975032.83,
+        "source": "ThirdPartyAPI",
+        "model_used": "RandomForestRegressor",
+        "confidence_score": 0.9494,
+        "event_timestamp": "2026-08-16T16:00:00",
+        "reconciled_at": "2026-08-16T06:08:16.365563",
+        "features": {
+          "sqft": 1300,
+          "bedrooms": 2,
+          "bathrooms": 1.0,
+          "lot_size": 2500,
+          "year_built": 1970,
+          "condition_score": 5,
+          "garage_spaces": 0,
+          "has_pool": 0,
+          "zip_code": "94102"
+        },
+        "version": 1
+      }
+    }
+  },
+  {
+    "id": 8,
+    "property_id": "PROP-EDGE-05",
+    "timestamp": "2026-08-16T06:08:16.491167",
+    "decision_timestamp": "2026-08-16T06:08:16.491167",
+    "source": "MLS",
+    "valuation": 2231600.44,
+    "model_used": "RandomForestRegressor",
+    "confidence_score": 0.9494,
+    "reason": "new event (initial property valuation state created)",
+    "details": {
+      "incoming_source": "MLS",
+      "incoming_raw_valuation": 1500000.0,
+      "incoming_event_timestamp": "2026-08-16T23:59:59",
+      "model_evaluations": {
+        "LinearRegression": {
+          "model_name": "LinearRegression",
+          "version": "v1.2.0",
+          "predicted_valuation": 2226124.52,
+          "confidence_score": 0.9485,
+          "mae": 62207.8,
+          "r2_score": 0.9628
+        },
+        "RandomForestRegressor": {
+          "model_name": "RandomForestRegressor",
+          "version": "v2.0.0",
+          "predicted_valuation": 2231600.44,
+          "confidence_score": 0.9494,
+          "mae": 66284.9,
+          "r2_score": 0.9579
+        }
+      },
+      "chosen_model": "RandomForestRegressor",
+      "chosen_valuation": 2231600.44,
+      "chosen_confidence": 0.9494
+    }
+  },
+  {
+    "id": 9,
+    "property_id": "PROP-EDGE-05",
+    "timestamp": "2026-08-16T06:08:16.552547",
+    "decision_timestamp": "2026-08-16T06:08:16.552547",
+    "source": "MLS",
+    "valuation": 2244663.55,
+    "model_used": "RandomForestRegressor",
+    "confidence_score": 0.9494,
+    "reason": "fresher timestamp (latest event data)",
+    "details": {
+      "incoming_source": "MLS",
+      "incoming_raw_valuation": 1520000.0,
+      "incoming_event_timestamp": "2026-08-17T00:00:01",
+      "model_evaluations": {
+        "LinearRegression": {
+          "model_name": "LinearRegression",
+          "version": "v1.2.0",
+          "predicted_valuation": 2250526.9,
+          "confidence_score": 0.9485,
+          "mae": 62207.8,
+          "r2_score": 0.9628
+        },
+        "RandomForestRegressor": {
+          "model_name": "RandomForestRegressor",
+          "version": "v2.0.0",
+          "predicted_valuation": 2244663.55,
+          "confidence_score": 0.9494,
+          "mae": 66284.9,
+          "r2_score": 0.9579
+        }
+      },
+      "chosen_model": "RandomForestRegressor",
+      "chosen_valuation": 2244663.55,
+      "chosen_confidence": 0.9494,
+      "prior_state": {
+        "property_id": "PROP-EDGE-05",
+        "valuation": 2231600.44,
+        "source": "MLS",
+        "model_used": "RandomForestRegressor",
+        "confidence_score": 0.9494,
+        "event_timestamp": "2026-08-16T23:59:59",
+        "reconciled_at": "2026-08-16T06:08:16.491167",
+        "features": {
+          "sqft": 2500,
+          "bedrooms": 4,
+          "bathrooms": 3.0,
+          "lot_size": 6000,
+          "year_built": 2015,
+          "condition_score": 8,
+          "garage_spaces": 2,
+          "has_pool": 1,
+          "zip_code": "94114"
+        },
+        "version": 1
+      }
+    }
+  }
+]

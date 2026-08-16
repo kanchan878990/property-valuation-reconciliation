@@ -1,0 +1,182 @@
+[
+  {
+    "description": "Edge Case 1: Standard Ingestion & Initial State Creation",
+    "property_id": "PROP-EDGE-01",
+    "source": "Realtor",
+    "timestamp": "2026-08-16T08:00:00Z",
+    "valuation": 850000.0,
+    "features": {
+      "sqft": 1800,
+      "bedrooms": 3,
+      "bathrooms": 2.0,
+      "lot_size": 4000,
+      "year_built": 1990,
+      "condition_score": 6,
+      "garage_spaces": 1,
+      "has_pool": 0,
+      "zip_code": "94103"
+    }
+  },
+  {
+    "description": "Edge Case 2: Duplicate Event Submission (Expected: 409 Conflict rejection, state untouched)",
+    "property_id": "PROP-EDGE-01",
+    "source": "Realtor",
+    "timestamp": "2026-08-16T08:00:00Z",
+    "valuation": 850000.0,
+    "features": {
+      "sqft": 1800,
+      "bedrooms": 3,
+      "bathrooms": 2.0,
+      "lot_size": 4000,
+      "year_built": 1990,
+      "condition_score": 6,
+      "garage_spaces": 1,
+      "has_pool": 0,
+      "zip_code": "94103"
+    }
+  },
+  {
+    "description": "Edge Case 3A: Newer Event Ingested First (12:00:00Z)",
+    "property_id": "PROP-EDGE-02",
+    "source": "MLS",
+    "timestamp": "2026-08-16T12:00:00Z",
+    "valuation": 1200000.0,
+    "features": {
+      "sqft": 2200,
+      "bedrooms": 3,
+      "bathrooms": 2.5,
+      "lot_size": 5000,
+      "year_built": 2005,
+      "condition_score": 8,
+      "garage_spaces": 2,
+      "has_pool": 0,
+      "zip_code": "94107"
+    }
+  },
+  {
+    "description": "Edge Case 3B: Out-of-Order Event Arriving Later (10:00:00Z) (Expected: Retain newer 12:00:00Z state)",
+    "property_id": "PROP-EDGE-02",
+    "source": "MLS",
+    "timestamp": "2026-08-16T10:00:00Z",
+    "valuation": 1150000.0,
+    "features": {
+      "sqft": 2200,
+      "bedrooms": 3,
+      "bathrooms": 2.5,
+      "lot_size": 5000,
+      "year_built": 2005,
+      "condition_score": 6,
+      "garage_spaces": 2,
+      "has_pool": 0,
+      "zip_code": "94107"
+    }
+  },
+  {
+    "description": "Edge Case 4A: Conflicting Event from Zillow (Accuracy 80%) at 14:00:00Z",
+    "property_id": "PROP-EDGE-03",
+    "source": "Zillow",
+    "timestamp": "2026-08-16T14:00:00Z",
+    "valuation": 910000.0,
+    "features": {
+      "sqft": 1750,
+      "bedrooms": 3,
+      "bathrooms": 2.0,
+      "lot_size": 3800,
+      "year_built": 1988,
+      "condition_score": 7,
+      "garage_spaces": 1,
+      "has_pool": 0,
+      "zip_code": "94110"
+    }
+  },
+  {
+    "description": "Edge Case 4B: Conflicting Event from MLS (Accuracy 95%) at Exact Same Timestamp (Expected: MLS wins tie-breaker)",
+    "property_id": "PROP-EDGE-03",
+    "source": "MLS",
+    "timestamp": "2026-08-16T14:00:00Z",
+    "valuation": 960000.0,
+    "features": {
+      "sqft": 1750,
+      "bedrooms": 3,
+      "bathrooms": 2.0,
+      "lot_size": 3800,
+      "year_built": 1988,
+      "condition_score": 7,
+      "garage_spaces": 1,
+      "has_pool": 0,
+      "zip_code": "94110"
+    }
+  },
+  {
+    "description": "Edge Case 5A: Prior Lower-Confidence Valuation State",
+    "property_id": "PROP-EDGE-04",
+    "source": "ThirdPartyAPI",
+    "timestamp": "2026-08-16T16:00:00Z",
+    "valuation": 650000.0,
+    "features": {
+      "sqft": 1300,
+      "bedrooms": 2,
+      "bathrooms": 1.0,
+      "lot_size": 2500,
+      "year_built": 1970,
+      "condition_score": 5,
+      "garage_spaces": 0,
+      "has_pool": 0,
+      "zip_code": "94102"
+    }
+  },
+  {
+    "description": "Edge Case 5B: Late Verified Ingestion with Upgraded Condition (Expected: Updated valuation with higher version)",
+    "property_id": "PROP-EDGE-04",
+    "source": "CountyAppraiser",
+    "timestamp": "2026-08-16T17:30:00Z",
+    "valuation": 720000.0,
+    "features": {
+      "sqft": 1300,
+      "bedrooms": 2,
+      "bathrooms": 1.0,
+      "lot_size": 2500,
+      "year_built": 1970,
+      "condition_score": 8,
+      "garage_spaces": 0,
+      "has_pool": 0,
+      "zip_code": "94102"
+    }
+  },
+  {
+    "description": "Edge Case 6A: Pre-Midnight Event at 23:59:59Z",
+    "property_id": "PROP-EDGE-05",
+    "source": "MLS",
+    "timestamp": "2026-08-16T23:59:59Z",
+    "valuation": 1500000.0,
+    "features": {
+      "sqft": 2500,
+      "bedrooms": 4,
+      "bathrooms": 3.0,
+      "lot_size": 6000,
+      "year_built": 2015,
+      "condition_score": 8,
+      "garage_spaces": 2,
+      "has_pool": 1,
+      "zip_code": "94114"
+    }
+  },
+  {
+    "description": "Edge Case 6B: Post-Midnight Date Rollover Event at 00:00:01Z on Next Day (Expected: Fresher date wins)",
+    "property_id": "PROP-EDGE-05",
+    "source": "MLS",
+    "timestamp": "2026-08-17T00:00:01Z",
+    "valuation": 1520000.0,
+    "features": {
+      "sqft": 2500,
+      "bedrooms": 4,
+      "bathrooms": 3.0,
+      "lot_size": 6000,
+      "year_built": 2015,
+      "condition_score": 9,
+      "garage_spaces": 2,
+      "has_pool": 1,
+      "zip_code": "94114"
+    }
+  }
+]

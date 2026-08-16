@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Real-Time Property Valuation Reconciliation Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/app.css">
+</head>
+<body>
+  <!-- Header -->
+  <header class="app-header">
+    <div class="header-content">
+      <div class="brand">
+        <div class="brand-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"></path>
+            <polyline points="9 22 9 12 15 12 15 22"></polyline>
+          </svg>
+        </div>
+        <div>
+          <h1 class="brand-title">ValuSync Reconciler</h1>
+          <p class="brand-subtitle">Dynamic Regression Model Reconciliation System for Real-Time Property Valuation</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="status-indicator">
+          <span class="pulse-dot"></span>
+          <span class="status-text">Engine Online</span>
+        </div>
+        <button id="btn-reset-db" class="btn btn-secondary" title="Reset system state for clean replay demo">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/></svg>
+          Reset State
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="main-container">
+    <!-- Top Stats Row -->
+    <section class="stats-grid">
+      <div class="stat-card">
+        <div class="stat-header">
+          <span class="stat-label">Tracked Properties</span>
+          <span class="stat-icon">🏡</span>
+        </div>
+        <div class="stat-value" id="stat-properties-count">0</div>
+        <div class="stat-meta">Active valuations maintained</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-header">
+          <span class="stat-label">Events Ingested</span>
+          <span class="stat-icon">⚡</span>
+        </div>
+        <div class="stat-value" id="stat-events-count">0</div>
+        <div class="stat-meta">Multi-source event stream</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-header">
+          <span class="stat-label">Reconciled Decisions</span>
+          <span class="stat-icon">⚖️</span>
+        </div>
+        <div class="stat-value" id="stat-audits-count">0</div>
+        <div class="stat-meta">Auditable ledger entries</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-header">
+          <span class="stat-label">Active ML Models</span>
+          <span class="stat-icon">🧠</span>
+        </div>
+        <div class="stat-value" id="stat-models-count">2 Models</div>
+        <div class="stat-meta">Linear & Random Forest</div>
+      </div>
+    </section>
+
+    <!-- Main 2-Column Grid -->
+    <div class="content-grid">
+      <!-- Left Column: Ingestion Simulator & Model Registry -->
+      <div class="left-col">
+        <!-- Event Ingestion Card -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Real-Time Event Ingestion</h2>
+              <p class="panel-desc">Submit valuation events or run interactive scenario presets</p>
+            </div>
+          </div>
+
+          <!-- Scenario Presets -->
+          <div class="preset-section">
+            <span class="preset-label">Demo Scenario Presets:</span>
+            <div class="preset-buttons">
+              <button class="btn btn-preset" id="preset-multi-source">
+                🚀 Multi-Source Stream
+              </button>
+              <button class="btn btn-preset" id="preset-duplicate">
+                ⚠️ Duplicate Event (409)
+              </button>
+              <button class="btn btn-preset" id="preset-out-of-order">
+                ⏳ Out-of-Order Event
+              </button>
+              <button class="btn btn-preset" id="preset-conflict">
+                ⚔️ Conflict Resolution
+              </button>
+            </div>
+          </div>
+
+          <!-- Manual Ingestion Form -->
+          <form id="form-ingest-event" class="ingest-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="input-property-id">Property ID</label>
+                <input type="text" id="input-property-id" value="PROP-94103-01" required>
+              </div>
+              <div class="form-group">
+                <label for="select-source">Source</label>
+                <select id="select-source" required>
+                  <option value="MLS">MLS (Accuracy: 95%)</option>
+                  <option value="CountyAppraiser">County Appraiser (Accuracy: 92%)</option>
+                  <option value="Realtor">Realtor.com (Accuracy: 88%)</option>
+                  <option value="Redfin">Redfin (Accuracy: 85%)</option>
+                  <option value="Zillow">Zillow (Accuracy: 80%)</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="form-row">
+              <div class="form-group">
+                <label for="input-timestamp">Event Timestamp (ISO 8601)</label>
+                <input type="text" id="input-timestamp" value="2026-08-16T12:00:00Z" required>
+              </div>
+              <div class="form-group">
+                <label for="input-valuation">Reported Valuation ($ USD)</label>
+                <input type="number" id="input-valuation" value="940000" step="1000" required>
+              </div>
+            </div>
+
+            <div class="features-fieldset">
+              <legend>Property Feature Parameters</legend>
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label for="input-sqft">Sqft</label>
+                  <input type="number" id="input-sqft" value="1950">
+                </div>
+                <div class="form-group">
+                  <label for="input-bedrooms">Bedrooms</label>
+                  <input type="number" id="input-bedrooms" value="3">
+                </div>
+                <div class="form-group">
+                  <label for="input-bathrooms">Bathrooms</label>
+                  <input type="number" id="input-bathrooms" value="2.0" step="0.5">
+                </div>
+              </div>
+              <div class="form-row-3">
+                <div class="form-group">
+                  <label for="input-condition">Condition (1-10)</label>
+                  <input type="number" id="input-condition" value="7" min="1" max="10">
+                </div>
+                <div class="form-group">
+                  <label for="input-year">Year Built</label>
+                  <input type="number" id="input-year" value="1995">
+                </div>
+                <div class="form-group">
+                  <label for="input-zip">Zip Code</label>
+                  <input type="text" id="input-zip" value="94103">
+                </div>
+              </div>
+            </div>
+
+            <div class="form-actions">
+              <button type="submit" class="btn btn-primary btn-block" id="btn-submit-event">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="22" y1="2" x2="11" y2="13"></line><polygon points="22 2 15 22 11 13 2 9 22 2"></polygon></svg>
+                Process & Reconcile Event
+              </button>
+            </div>
+          </form>
+
+          <!-- Ingestion Response Banner -->
+          <div id="ingest-response-banner" class="response-banner hidden"></div>
+        </div>
+
+        <!-- Model Fleet Registry & Drift Card -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Model Fleet & Drift Monitor</h2>
+              <p class="panel-desc">Real-time tracking of regression error distributions & retraining triggers</p>
+            </div>
+            <div id="drift-status-badge" class="badge badge-accent">Health: Normal</div>
+          </div>
+
+          <div class="models-grid" id="models-container">
+            <!-- Rendered dynamically -->
+          </div>
+
+          <div class="drift-monitor-box">
+            <div class="drift-header">
+              <span class="drift-title">Model Drift & Retraining Guard</span>
+              <span id="drift-pct-val" class="font-mono text-accent">+2.1% Drift</span>
+            </div>
+            <p id="drift-desc" class="drift-desc">Models operating within normal variance bounds (<5% MAPE drift).</p>
+            <div class="drift-actions">
+              <button id="btn-sim-drift" class="btn btn-sm btn-secondary">
+                ⚡ Simulate Market Drift
+              </button>
+              <button id="btn-retrain-models" class="btn btn-sm btn-primary">
+                🔄 Trigger Retraining
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right Column: Current Property State & Audit Ledger -->
+      <div class="right-col">
+        <!-- Reconciled Property Valuation State -->
+        <div class="panel-card highlight-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Reconciled Property State</h2>
+              <p class="panel-desc">Deterministic consensus valuation for selected property</p>
+            </div>
+            <div class="property-selector">
+              <label for="select-property">Select Property:</label>
+              <select id="select-property">
+                <option value="">-- No Properties Yet --</option>
+              </select>
+            </div>
+          </div>
+
+          <div id="state-display-container">
+            <div class="empty-state">Submit an event or run a preset above to inspect reconciled property state.</div>
+          </div>
+
+          <!-- Time Travel Scrubber -->
+          <div id="time-travel-section" class="time-travel-box hidden">
+            <div class="time-travel-header">
+              <span class="time-travel-title">⏱️ Time-Travel Valuation Replay</span>
+              <span id="time-travel-step-label" class="font-mono text-accent">Step 1 of 1</span>
+            </div>
+            <input type="range" id="time-travel-slider" min="1" max="1" value="1" class="time-travel-slider">
+            <div class="time-travel-meta" id="time-travel-meta">Move slider to inspect past valuation decisions.</div>
+          </div>
+        </div>
+
+        <!-- Audit Trail Explorer -->
+        <div class="panel-card">
+          <div class="panel-header">
+            <div>
+              <h2 class="panel-title">Immutable Audit Trail</h2>
+              <p class="panel-desc">Deterministic decision history & reconciliation explanations</p>
+            </div>
+            <div class="audit-actions">
+              <button id="btn-export-audit" class="btn btn-sm btn-secondary" title="Export audit trail to JSON">
+                📥 Export JSON
+              </button>
+              <button id="btn-refresh-audit" class="btn btn-sm btn-secondary">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M23 4v6h-6"/><path d="M1 20v-6h6"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+                Refresh
+              </button>
+            </div>
+          </div>
+
+          <div class="audit-table-wrapper">
+            <table class="data-table" id="audit-table">
+              <thead>
+                <tr>
+                  <th>Decision Time</th>
+                  <th>Property</th>
+                  <th>Source</th>
+                  <th>Model Used</th>
+                  <th>Valuation</th>
+                  <th>Confidence</th>
+                  <th>Reconciliation Reason</th>
+                </tr>
+              </thead>
+              <tbody id="audit-tbody">
+                <tr>
+                  <td colspan="7" class="text-center text-muted">No audit events recorded yet.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="app-footer">
+    <div>ValuSync Engine v1.0.0 &bull; Dynamic Regression Model Reconciliation System</div>
+    <div>Strict Determinism &bull; Idempotency Guarantee &bull; MySQL Audit State</div>
+  </footer>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
