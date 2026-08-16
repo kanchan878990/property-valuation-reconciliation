@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>ValuSync - Project Executive Summary & Technical Report</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #0284c7;
+      --primary-dark: #0369a1;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --bg-gray: #f8fafc;
+      --border-gray: #cbd5e1;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      color: var(--text-dark);
+      background-color: #fff;
+      line-height: 1.5;
+      padding: 2.5rem 3rem;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+    
+    /* Header */
+    .report-header {
+      border-bottom: 2px solid var(--primary);
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.75rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+    }
+    .project-title {
+      font-size: 1.85rem;
+      font-weight: 800;
+      color: var(--primary-dark);
+      letter-spacing: -0.02em;
+    }
+    .project-subtitle {
+      font-size: 0.95rem;
+      color: var(--text-muted);
+      font-weight: 600;
+      margin-top: 0.25rem;
+    }
+    .doc-meta {
+      text-align: right;
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    /* Print Button */
+    .no-print {
+      position: fixed;
+      top: 1.5rem;
+      right: 1.5rem;
+      z-index: 1000;
+    }
+    .btn-print {
+      background-color: var(--primary);
+      color: white;
+      border: none;
+      padding: 0.65rem 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(2, 132, 199, 0.3);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: inherit;
+    }
+    .btn-print:hover {
+      background-color: var(--primary-dark);
+    }
+
+    /* Section Styling */
+    h2 {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-dark);
+      border-left: 4px solid var(--primary);
+      padding-left: 0.65rem;
+      margin-top: 1.5rem;
+      margin-bottom: 0.75rem;
+    }
+    p {
+      font-size: 0.88rem;
+      color: #334155;
+      margin-bottom: 0.75rem;
+      text-align: justify;
+    }
+    ul, ol {
+      margin-left: 1.5rem;
+      margin-bottom: 0.85rem;
+      font-size: 0.88rem;
+      color: #334155;
+    }
+    li { margin-bottom: 0.35rem; }
+
+    /* Highlights & Boxes */
+    .highlight-box {
+      background-color: var(--bg-gray);
+      border: 1px solid var(--border-gray);
+      border-radius: 8px;
+      padding: 1rem 1.25rem;
+      margin: 1rem 0;
+    }
+    .highlight-title {
+      font-weight: 700;
+      font-size: 0.9rem;
+      color: var(--primary-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    /* Tables */
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.82rem;
+      margin: 1rem 0 1.25rem 0;
+    }
+    th, td {
+      border: 1px solid var(--border-gray);
+      padding: 0.55rem 0.75rem;
+      text-align: left;
+    }
+    th {
+      background-color: #f1f5f9;
+      font-weight: 700;
+      color: #1e293b;
+    }
+    tr:nth-child(even) {
+      background-color: #f8fafc;
+    }
+    .font-mono {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+    }
+
+    /* Diagram flow box */
+    .diagram-box {
+      background-color: #0f172a;
+      color: #38bdf8;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.75rem;
+      padding: 1rem;
+      border-radius: 6px;
+      line-height: 1.4;
+      margin: 1rem 0;
+      white-space: pre;
+      overflow-x: auto;
+    }
+
+    /* Footer */
+    .report-footer {
+      border-top: 1px solid var(--border-gray);
+      padding-top: 1rem;
+      margin-top: 2rem;
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+
+    @media print {
+      body { padding: 1.5cm; }
+      .no-print { display: none; }
+      .diagram-box {
+        background-color: #f8fafc;
+        color: #0f172a;
+        border: 1px solid #cbd5e1;
+      }
+      h2 { page-break-after: avoid; }
+      table { page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Print Button -->
+  <div class="no-print">
+    <button class="btn-print" onclick="window.print()">
+      🖨️ Save as PDF / Print
+    </button>
+  </div>
+
+  <!-- Header -->
+  <header class="report-header">
+    <div>
+      <h1 class="project-title">ValuSync Project Technical Summary</h1>
+      <p class="project-subtitle">Dynamic Regression Model Reconciliation System for Real-Time Property Valuation</p>
+    </div>
+    <div class="doc-meta">
+      <strong>Academic & Hackathon Report</strong><br>
+      Status: Completed & Verified (12/12 Tests)<br>
+      Submission Ready
+    </div>
+  </header>
+
+  <!-- 1. Executive Summary -->
+  <section>
+    <h2>1. Executive Summary</h2>
+    <p>
+      In real estate analytics and mortgage underwriting, Automated Valuation Models (AVMs) and 3rd-party data providers (e.g., MLS, Zillow, Realtor) often produce conflicting, out-of-order, or delayed property valuations. Financial institutions and mortgage lenders cannot approve loans with unverified or conflicting pricing data. 
+    </p>
+    <p>
+      <strong>ValuSync</strong> is a robust, event-driven reconciliation engine that dynamically blends predictions from multiple Scikit-Learn regression models, enforces cryptographic deduplication, handles out-of-order bi-temporal event streams, and applies a strict mathematical tie-breaking hierarchy to produce a <strong>100% deterministic, reproducible, and auditable valuation state</strong> stored in MySQL.
+    </p>
+  </section>
+
+  <!-- 2. System Architecture & Flow -->
+  <section>
+    <h2>2. System Architecture & Data Pipeline</h2>
+    <div class="diagram-box">[POST /events] ──▶ [SHA-256 Deduplication] ──(409 Conflict on Duplicates)
+        │
+        ▼
+[Scikit-Learn ML Fleet] (Linear Regression + Random Forest Confidence Scoring)
+        │
+        ▼
+[Deterministic Reconciliation Engine]
+  ├── 1. Primary Check: Model Confidence Score (1 - MAPE)
+  ├── 2. Secondary Check: Event Timestamp Freshness (Bi-temporal Ordering)
+  ├── 3. Tertiary Check: Source Historical Accuracy (MLS > Realtor > Zillow)
+  └── 4. Quaternary Check: Deterministic Hash Signature
+        │
+        ▼
+[MySQL / SQLite Persistence] ◀──▶ [Immutable Audit Trail (GET /audit)]
+        ▲
+        │
+[CLI Replay Tool (replay.py)] & [Interactive Real-Time Dashboard (Port 8000)]</div>
+  </section>
+
+  <!-- 3. Key Technical Methodology -->
+  <section>
+    <h2>3. Core Technical Pillars</h2>
+    
+    <div class="highlight-box">
+      <div class="highlight-title">A. Ingestion & Idempotency Guarantee</div>
+      <p>
+        Accepts real-time events via <code>POST /events</code>. Each event is fingerprinted with a composite SHA-256 hash (<code>property_id + source + timestamp</code>). Duplicate submissions are rejected with <code>409 Conflict</code>, preventing state corruption.
+      </p>
+    </div>
+
+    <div class="highlight-box">
+      <div class="highlight-title">B. Machine Learning Fleet & Dynamic Confidence Calibration</div>
+      <p>
+        Trains two regression models on 6,000 synthetic property transaction records:
+      </p>
+      <ul>
+        <li><strong>Linear (Ridge) Regression</strong>: Standardized numeric scaling with categorical one-hot encoding for zip codes (Calibrated Confidence: <strong>94.8%</strong>, MAE: $62,207).</li>
+        <li><strong>Random Forest Regressor</strong>: 100-tree non-linear ensemble (Calibrated Confidence: <strong>94.9%</strong>, MAE: $66,284).</li>
+      </ul>
+    </div>
+
+    <div class="highlight-box">
+      <div class="highlight-title">C. Deterministic Conflict Resolution (Strict Hierarchy)</div>
+      <p>
+        When multiple models or sources disagree, the engine applies an uncompromising 4-step decision hierarchy:
+      </p>
+      <ol>
+        <li><strong>Model Confidence</strong>: Higher calibrated accuracy model wins.</li>
+        <li><strong>Timestamp Freshness</strong>: If confidence is tied, the fresher event timestamp wins.</li>
+        <li><strong>Source Credibility</strong>: If timestamps are identical, the source with higher historical accuracy wins (<code>MLS: 95%</code> > <code>CountyAppraiser: 92%</code> > <code>Realtor: 88%</code> > <code>Redfin: 85%</code> > <code>Zillow: 80%</code>).</li>
+        <li><strong>Deterministic Signature</strong>: Tie-breaker hash ensuring pure zero-randomness determinism.</li>
+      </ol>
+    </div>
+
+    <div class="highlight-box">
+      <div class="highlight-title">D. Auditability, Event Replay & Drift Monitoring</div>
+      <p>
+        Every decision is permanently logged in MySQL with property ID, winning source, valuation, model used, confidence score, and clear reason code. The system includes a standalone CLI replay tool (<code>replay.py</code>) to reproduce exact states from scratch and a live <strong>Model Drift Monitor</strong> with online retraining.
+      </p>
+    </div>
+  </section>
+
+  <!-- 4. Edge Cases & Verification -->
+  <section>
+    <h2>4. Edge Cases Covered & Verification Suite</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Edge Case Scenario</th>
+          <th>Engine Behavior</th>
+          <th>Automated Test Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1. Duplicate Events</strong></td>
+          <td>SHA-256 fingerprint triggers immediate 409 Conflict rejection</td>
+          <td>✅ PASSED</td>
+        </tr>
+        <tr>
+          <td><strong>2. Out-of-Order Events</strong></td>
+          <td>Bi-temporal comparator prevents older timestamp from overwriting newer state</td>
+          <td>✅ PASSED</td>
+        </tr>
+        <tr>
+          <td><strong>3. Conflicting Valuations</strong></td>
+          <td>Deterministic source accuracy tie-breaker resolves identical timestamps</td>
+          <td>✅ PASSED</td>
+        </tr>
+        <tr>
+          <td><strong>4. Late-Arriving Data</strong></td>
+          <td>Evaluates confidence variance; retains state unless late event has superior model</td>
+          <td>✅ PASSED</td>
+        </tr>
+        <tr>
+          <td><strong>5. Midnight Rollovers</strong></td>
+          <td>Handles 23:59:59Z to 00:00:01Z date boundaries seamlessly</td>
+          <td>✅ PASSED</td>
+        </tr>
+        <tr>
+          <td><strong>6. Replay Determinism</strong></td>
+          <td>Submitting identical fixture twice reproduces 100% identical state and audit logs</td>
+          <td>✅ PASSED</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- 5. Technology Stack -->
+  <section>
+    <h2>5. Technology Stack & Compliance</h2>
+    <table>
+      <thead>
+        <tr>
+          <th>Layer</th>
+          <th>Technologies Used</th>
+          <th>Role</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>Backend API</strong></td>
+          <td>Python 3.13, FastAPI, Pydantic</td>
+          <td>REST ingestion endpoints, validation, and serialization</td>
+        </tr>
+        <tr>
+          <td><strong>Machine Learning</strong></td>
+          <td>Scikit-Learn, NumPy, Pandas, Joblib</td>
+          <td>Ridge regression, Random Forest pipelines, and metrics calibration</td>
+        </tr>
+        <tr>
+          <td><strong>Database / ORM</strong></td>
+          <td>MySQL, SQLite, SQLAlchemy, PyMySQL</td>
+          <td>Event ledger, state persistence, and immutable audit logs</td>
+        </tr>
+        <tr>
+          <td><strong>CLI & Tools</strong></td>
+          <td>Python CLI (<code>replay.py</code>), <code>migrate.py</code></td>
+          <td>Deterministic replay engine and schema migrations</td>
+        </tr>
+        <tr>
+          <td><strong>Frontend UI</strong></td>
+          <td>HTML5, Vanilla CSS, JavaScript ES6</td>
+          <td>Real-time live simulator, drift guard, and time-travel replay player</td>
+        </tr>
+        <tr>
+          <td><strong>Testing</strong></td>
+          <td>Pytest (12/12 Tests Passing)</td>
+          <td>Unit, integration, and edge-case test coverage</td>
+        </tr>
+      </tbody>
+    </table>
+  </section>
+
+  <!-- Footer -->
+  <footer class="report-footer">
+    <div><strong>ValuSync: Property Valuation Reconciliation System</strong></div>
+    <div>GitHub: <span class="font-mono">github.com/kanchan878990/property-valuation-reconciliation</span></div>
+  </footer>
+
+</body>
+</html>

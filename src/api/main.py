@@ -56,8 +56,19 @@ app.add_middleware(
 )
 
 
+DOCS_DIR = BASE_DIR / "docs"
+
 # Serve UI Static Assets
 app.mount("/static", StaticFiles(directory=str(STATIC_DIR)), name="static")
+
+
+@app.get("/report", include_in_schema=False)
+def serve_summary_report():
+    """Serves the printable executive summary and technical report for HOD / Judges."""
+    report_file = DOCS_DIR / "ValuSync_Project_Summary_Report.html"
+    if report_file.exists():
+        return FileResponse(str(report_file))
+    return JSONResponse({"error": "Report file not found."})
 
 
 @app.get("/", include_in_schema=False)
